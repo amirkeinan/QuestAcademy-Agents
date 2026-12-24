@@ -1,0 +1,6 @@
+{
+  "mode": "propose",
+  "scenario_id": "s2",
+  "eligible_destinations": ["ETH"],
+  "note": "Build a valid Eilat weekend plan for all 5 travelers respecting Ran's 3,200 ILS personal budget, Dana's max_steps <= 10, Itai's vegetarian diet, Shabbat rules, and arrival/departure transfer windows."
+}

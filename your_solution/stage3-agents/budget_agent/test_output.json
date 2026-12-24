@@ -1,0 +1,27 @@
+{
+  "approved": false,
+  "total_ils": 27400,
+  "by_category": {
+    "transport": 13500,
+    "lodging": 10000,
+    "activities": 1775,
+    "documents": 375,
+    "local_transport": 1750
+  },
+  "per_traveler_ils": {
+    "noa": 5280,
+    "dana": 5280,
+    "itai": 5280,
+    "ran": 6280,
+    "yael": 5280
+  },
+  "over_budget_details": [
+    {
+      "scope": "personal",
+      "traveler_id": "ran",
+      "limit_ils": 6000,
+      "actual_ils": 6280,
+      "diff_ils": 280
+    }
+  ]
+}

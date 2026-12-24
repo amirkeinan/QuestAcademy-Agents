@@ -1,0 +1,41 @@
+{
+  "approved": false,
+  "violations": [
+    {
+      "rule": "timing",
+      "entity_id": "A-LON-01",
+      "traveler_id": "noa",
+      "detail_he": "נועה מגיע/ה רק בשעה 18:15 (כולל העברה), ו-A-LON-01 מתחילה ב-13:30"
+    },
+    {
+      "rule": "timing",
+      "entity_id": "A-LON-01",
+      "traveler_id": "dana",
+      "detail_he": "דנה מגיע/ה רק בשעה 18:15 (כולל העברה), ו-A-LON-01 מתחילה ב-13:30"
+    },
+    {
+      "rule": "timing",
+      "entity_id": "A-LON-01",
+      "traveler_id": "itai",
+      "detail_he": "איתי מגיע/ה רק בשעה 18:15 (כולל העברה), ו-A-LON-01 מתחילה ב-13:30"
+    },
+    {
+      "rule": "timing",
+      "entity_id": "A-LON-01",
+      "traveler_id": "ran",
+      "detail_he": "רן מגיע/ה רק בשעה 18:15 (כולל העברה), ו-A-LON-01 מתחילה ב-13:30"
+    },
+    {
+      "rule": "timing",
+      "entity_id": "A-LON-01",
+      "traveler_id": "yael",
+      "detail_he": "יעל מגיע/ה רק בשעה 18:15 (כולל העברה), ו-A-LON-01 מתחילה ב-13:30"
+    },
+    {
+      "rule": "dietary",
+      "entity_id": "A-LON-06",
+      "traveler_id": "itai",
+      "detail_he": "איתי צמחוני ו-A-LON-06 (סטייקהאוס בפאב) לא מתאימה"
+    }
+  ]
+}
