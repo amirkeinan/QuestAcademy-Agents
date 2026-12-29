@@ -1,0 +1,100 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_orchestrator",
+    "action": "propose",
+    "summary": "פותח תכנון לתרחיש s4 ומפעיל בדיקת היתכנות יעדים ודרכונים (Pre-Check)",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "compliance_agent",
+    "action": "approve",
+    "summary": "Pre-Check: יעדים חוקיים: LON | חסומים: ETH (בתרחיש הזה היעד חייב להיות בחו\"ל (abroad_only: true)) ; ATH (הדרכון של יעל (yael) תקף עד 2027-05-20, וביעד ATH (שנגן) נדרש תוקף עד 2027-06-11 לפחות (יציאה ב-2027-03-11))",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "itinerary_agent",
+    "action": "propose",
+    "summary": "מציע תוכנית ליעד LON (מלונות: H-LON-3, 5 מטיילים)",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "compliance_agent",
+    "action": "approve",
+    "summary": "כל האילוצים הקשיחים ביעד LON עברו בהצלחה",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "budget_agent",
+    "action": "veto",
+    "summary": "פסילת תקציב: תקציב קבוצתי חורג ב-4,305 ש\"ח (21,305 מול 17,000)",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "travel_orchestrator",
+    "action": "revise",
+    "summary": "מאחד 1 הערות פסילה מסבב 1 ומחזיר ל-itinerary_agent לסבב תיקון 2",
+    "round": 2
+  },
+  {
+    "step": 7,
+    "agent": "itinerary_agent",
+    "action": "revise",
+    "summary": "מתקן תוכנית ליעד LON (מלונות: H-LON-3, 5 מטיילים)",
+    "round": 2
+  },
+  {
+    "step": 8,
+    "agent": "compliance_agent",
+    "action": "approve",
+    "summary": "כל האילוצים הקשיחים ביעד LON עברו בהצלחה",
+    "round": 2
+  },
+  {
+    "step": 9,
+    "agent": "budget_agent",
+    "action": "veto",
+    "summary": "פסילת תקציב: תקציב קבוצתי חורג ב-4,305 ש\"ח (21,305 מול 17,000)",
+    "round": 2
+  },
+  {
+    "step": 10,
+    "agent": "travel_orchestrator",
+    "action": "revise",
+    "summary": "מאחד 1 הערות פסילה מסבב 2 ומחזיר ל-itinerary_agent לסבב תיקון 3",
+    "round": 3
+  },
+  {
+    "step": 11,
+    "agent": "itinerary_agent",
+    "action": "revise",
+    "summary": "מתקן תוכנית ליעד LON (מלונות: H-LON-3, 5 מטיילים)",
+    "round": 3
+  },
+  {
+    "step": 12,
+    "agent": "compliance_agent",
+    "action": "approve",
+    "summary": "כל האילוצים הקשיחים ביעד LON עברו בהצלחה",
+    "round": 3
+  },
+  {
+    "step": 13,
+    "agent": "budget_agent",
+    "action": "veto",
+    "summary": "פסילת תקציב: תקציב קבוצתי חורג ב-4,305 ש\"ח (21,305 מול 17,000)",
+    "round": 3
+  },
+  {
+    "step": 14,
+    "agent": "travel_orchestrator",
+    "action": "escalate",
+    "summary": "אין פתרון העומד בכל האילוצים אחרי 3 סבבים; מסלים לנועה עם 2 חלופות מאומתות",
+    "round": 3
+  }
+]

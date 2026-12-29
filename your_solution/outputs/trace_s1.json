@@ -1,0 +1,51 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_orchestrator",
+    "action": "propose",
+    "summary": "פותח תכנון לתרחיש s1 ומפעיל בדיקת היתכנות יעדים ודרכונים (Pre-Check)",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "compliance_agent",
+    "action": "veto",
+    "summary": "Pre-Check פסילת יעד: ATH (הדרכון של יעל (yael) תקף עד 2027-05-20, וביעד ATH (שנגן) נדרש תוקף עד 2027-06-11 לפחות (יציאה ב-2027-03-11)) | יעדים כשירים שנותרו: ETH, LON",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "travel_orchestrator",
+    "action": "revise",
+    "summary": "מסיר את היעדים שנפסלו (ATH) ומנתב את itinerary_agent לתכנון ביעדים המאושרים בלבד (ETH, LON)",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "itinerary_agent",
+    "action": "propose",
+    "summary": "מציע תוכנית ליעד LON (מלונות: H-LON-2, H-LON-1, 5 מטיילים)",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "compliance_agent",
+    "action": "approve",
+    "summary": "כל האילוצים הקשיחים ביעד LON עברו בהצלחה",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "budget_agent",
+    "action": "approve",
+    "summary": "עלות כוללת 29,440 ש\"ח עומדת בתקציב הקבוצתי והאישי",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_orchestrator",
+    "action": "approve",
+    "summary": "התוכנית ליעד LON אושרה ע\"י compliance_agent ו-budget_agent בסבב 1 (עלות כוללת: 29,440 ש\"ח)",
+    "round": 1
+  }
+]

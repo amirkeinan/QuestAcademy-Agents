@@ -1,0 +1,234 @@
+{
+  "scenario_id": "s3",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-LON-F2",
+      "date": "2027-03-21",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-LON-R2",
+      "date": "2027-03-25",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-LON-2",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-LON-3",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-21",
+      "items": [
+        {
+          "activity_id": "A-LON-05",
+          "start": "19:00",
+          "end": "20:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        {
+          "activity_id": "A-LON-02",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-LON-08",
+          "start": "20:00",
+          "end": "22:30",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        {
+          "activity_id": "A-LON-01",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-LON-07",
+          "start": "19:30",
+          "end": "22:30",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "items": [
+        {
+          "activity_id": "A-LON-10",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-LON-04",
+          "start": "14:30",
+          "end": "17:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": [
+        {
+          "activity_id": "A-LON-09",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "budget": {
+    "total": 26070,
+    "by_category": {
+      "transport": 13500,
+      "lodging": 6600,
+      "activities": 3845,
+      "documents": 375,
+      "local_transport": 1750
+    }
+  },
+  "tradeoffs": [
+    {
+      "issue": "איזון בין רצון נועה למלון שקט, נגישות לדנה והתקציב האישי של רן",
+      "decision": "פיצול לינה בין בית הבוטיק השקט בנוטינג היל (H-LON-2) עבור נועה ויעל לבין לודג' תקציבי בצ'לסי (H-LON-3) עבור דנה, רן ואיתי",
+      "reason": "הפיצול מספק שקט לנועה, שומר על מגבלת המדרגות של דנה (6 מדרגות בלבד) ומשאיר את העלות האישית של רן מתחת לתקציב של 6,000 ש\"ח",
+      "traveler_id": "ran"
+    },
+    {
+      "issue": "חיי לילה מול העדפת שקט ומגבלת מדרגות",
+      "decision": "פיצול קבוצות בערב: בר הקוקטיילים בסוהו (A-LON-08) לאיתי, רן ויעל בלבד, ומופע בווסט אנד (A-LON-07) לדנה, איתי, רן ויעל",
+      "reason": "ממלא את הרצון של איתי לחיי לילה בלי לחרוג ממגבלת המדרגות של דנה בבר (14 מדרגות) ובלי להכריח את נועה להשתתף בפעילויות רועשות",
+      "traveler_id": "itai"
+    },
+    {
+      "issue": "תוקף הדרכון של יעל ובחירה בלונדון על פני אילת",
+      "decision": "בחירה ביעד לונדון (LON) והנפקת אישור ETA לכל חמשת המטיילים",
+      "reason": "בבריטניה נדרש דרכון תקף עד סוף השהות בלבד (2027-03-25), ולכן הדרכון של יעל (בתוקף עד 2027-05-20) עומד בכלל",
+      "traveler_id": "yael"
+    }
+  ]
+}
