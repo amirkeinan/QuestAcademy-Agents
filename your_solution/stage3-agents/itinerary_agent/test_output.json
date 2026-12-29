@@ -21,7 +21,7 @@
       ]
     },
     {
-      "transport_id": "T-ETH-R1",
+      "transport_id": "T-ETH-R2",
       "date": "2027-03-15",
       "traveler_ids": [
         "noa",
@@ -42,20 +42,20 @@
           "room_type": "double",
           "traveler_ids": [
             "noa",
-            "dana"
+            "yael"
           ]
         },
         {
           "room_type": "double",
           "traveler_ids": [
-            "itai",
-            "yael"
+            "dana",
+            "ran"
           ]
         },
         {
           "room_type": "single",
           "traveler_ids": [
-            "ran"
+            "itai"
           ]
         }
       ]
@@ -66,30 +66,6 @@
       "date": "2027-03-11",
       "items": [
         {
-          "activity_id": "A-ETH-01",
-          "start": "09:30",
-          "end": "12:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:00",
-          "end": "14:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
           "activity_id": "A-ETH-04",
           "start": "17:00",
           "end": "19:00",
@@ -97,18 +73,6 @@
             "noa",
             "dana",
             "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "noa",
-            "dana",
             "ran",
             "yael"
           ]
@@ -129,30 +93,6 @@
             "ran",
             "yael"
           ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "noa",
-            "dana",
-            "ran",
-            "yael"
-          ]
         }
       ]
     },
@@ -161,8 +101,8 @@
       "items": [
         {
           "activity_id": "A-ETH-01",
-          "start": "09:00",
-          "end": "12:00",
+          "start": "10:00",
+          "end": "13:00",
           "traveler_ids": [
             "noa",
             "dana",
@@ -177,8 +117,6 @@
           "end": "23:30",
           "traveler_ids": [
             "itai",
-            "noa",
-            "dana",
             "ran",
             "yael"
           ]
@@ -187,6 +125,23 @@
     },
     {
       "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
       "items": [
         {
           "activity_id": "A-ETH-08",
@@ -199,45 +154,29 @@
             "ran",
             "yael"
           ]
-        },
-        {
-          "activity_id": "A-ETH-06",
-          "start": "13:00",
-          "end": "14:30",
-          "traveler_ids": [
-            "noa",
-            "dana",
-            "itai",
-            "ran",
-            "yael"
-          ]
-        },
-        {
-          "activity_id": "A-ETH-10",
-          "start": "21:00",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai",
-            "noa",
-            "dana",
-            "ran",
-            "yael"
-          ]
         }
       ]
-    },
-    {
-      "date": "2027-03-15",
-      "items": []
     }
   ],
   "documents": [],
   "tradeoffs": [
     {
-      "issue": "Ran's personal budget limit",
-      "decision": "Selected H-ETH-1 quiet resort and T-ETH-F1 flights while keeping total personal cost at exactly 3,200 ILS (Flight 280 + Hotel share (4 * 360 = 1440) + Activities & Food budget balance).",
-      "reason": "Ensures Ran stays within his 3,200 ILS ceiling while fulfilling Noa's quiet hotel preference.",
+      "issue": "איזון תקציב אישי מול לינה שקטה ונגישה לכל הקבוצה",
+      "decision": "שובץ רן בחדר זוגי במלון H-ETH-1 יחד עם דנה, ונבחרה פעילות אחת מרכזית בכל יום ללא חזרות.",
+      "reason": "השיבוץ משאיר את העלות האישית של רן על 3,135 ש\"ח (מתחת לתקרה של 3,200 ש\"ח) ואת תקציב הקבוצה על 16,095 ש\"ח (מתחת ל-17,500 ש\"ח), תוך שמירה על מלון שקט ונגיש לכל החברים.",
       "traveler_id": "ran"
+    },
+    {
+      "issue": "פער בין הרצון לשקט לבין הרצון בחיי לילה",
+      "decision": "הבילוי בבר ומועדון אלמוג (A-ETH-07) במוצאי שבת שובץ רק עבור איתי, רן ויעל.",
+      "reason": "איתי נהנה מפעילות חיי לילה כפי שביקש, בעוד נועה נשארת לערב שקט במלון בהתאם להעדפתה ודנה יכולה לנוח.",
+      "traveler_id": "noa"
+    },
+    {
+      "issue": "נגישות, תזונה צמחונית ושמירת שבת",
+      "decision": "נבחרו מלון ופעילויות עם עד 8 מדרגות בלבד, מסעדה צמחונית אחת (A-ETH-06) ופעילויות הפתוחות בשבת.",
+      "reason": "התכנון עומד במגבלת המדרגות של דנה, בצמחונות של איתי ובחוקי הפעילות בשישי ושבת ללא חפיפות או חריגה מחלונות ההעברה.",
+      "traveler_id": "dana"
     }
   ]
 }

@@ -76,6 +76,9 @@ def get_destination_catalog(destination: str, scenario_id: str) -> dict[str, Any
     for hotel in world.hotels_list:
         if hotel["city"] != dest:
             continue
+        inaccessible_for = [
+            tid for tid, limit in step_limits if hotel["steps"] > limit
+        ]
         hotels.append(
             {
                 **hotel,
@@ -83,6 +86,7 @@ def get_destination_catalog(destination: str, scenario_id: str) -> dict[str, Any
                     strictest_max_steps is None
                     or hotel["steps"] <= strictest_max_steps
                 ),
+                "inaccessible_for_travelers": inaccessible_for,
             }
         )
 
@@ -90,6 +94,9 @@ def get_destination_catalog(destination: str, scenario_id: str) -> dict[str, Any
     for act in world.activities_list:
         if act["city"] != dest:
             continue
+        inaccessible_for = [
+            tid for tid, limit in step_limits if act["steps"] > limit
+        ]
         activities.append(
             {
                 **act,
@@ -97,6 +104,7 @@ def get_destination_catalog(destination: str, scenario_id: str) -> dict[str, Any
                     strictest_max_steps is None
                     or act["steps"] <= strictest_max_steps
                 ),
+                "inaccessible_for_travelers": inaccessible_for,
             }
         )
 

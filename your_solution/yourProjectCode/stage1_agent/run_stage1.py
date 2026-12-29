@@ -34,8 +34,8 @@ OUTPUTS_DIR = STAGE1_DIR / "outputs"
 
 
 def _load_env() -> None:
-    """Load environment variables from stage1_agent/.env or repo root .env."""
-    for candidate in (STAGE1_DIR / ".env", REPO_ROOT / ".env"):
+    """Load environment variables from stage1_agent/.env, yourProjectCode/.env, or repo root .env."""
+    for candidate in (STAGE1_DIR / ".env", PROJECT_CODE_DIR / ".env", REPO_ROOT / ".env"):
         if candidate.is_file():
             load_dotenv(candidate, override=False)
 

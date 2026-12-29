@@ -1,4 +1,4 @@
-"""Async runner with model fallback & Pydantic validation for specialist agents.
+"""Async runner with model fallback, token telemetry & Pydantic validation.
 
 Usage (from repository root):
     python -m trip_quest_team.runner
@@ -12,8 +12,8 @@ import json
 import os
 import re
 import sys
+import time
 import uuid
-from pathlib import Path
 from typing import Any, Callable, TypeVar
 
 from google.adk.agents.llm_agent import Agent
@@ -35,11 +35,12 @@ from .config import (
     load_env,
 )
 from .schemas import BudgetReview, ComplianceReview, DraftPlan, EligibilityReport
+from .usage import UsageTracker
 
 TModel = TypeVar("TModel", bound=BaseModel)
 
-APP_NAME = "trip_quest_stage3"
-USER_ID = "stage3_runner"
+APP_NAME = "trip_quest_team"
+USER_ID = "trip_quest_runner"
 STAGE3_DIR = REPO_ROOT / "your_solution" / "stage3-agents"
 
 
@@ -71,8 +72,12 @@ async def _run_once(
     prompt_text: str,
     schema_cls: type[TModel],
     initial_state: dict[str, Any] | None = None,
-) -> TModel:
-    """Execute a single ADK Runner session with 1 automatic JSON-repair turn."""
+) -> tuple[TModel, dict[str, int]]:
+    """Execute a single ADK Runner session with 1 automatic JSON-repair turn.
+
+    Returns:
+        Tuple of (validated_pydantic_output, accumulated_token_usage_dict).
+    """
     session_service = InMemorySessionService()
     session_id = f"sess_{agent.name}_{uuid.uuid4().hex[:8]}"
     await session_service.create_session(
@@ -88,6 +93,13 @@ async def _run_once(
         session_service=session_service,
     )
 
+    usage = {
+        "prompt_tokens": 0,
+        "candidates_tokens": 0,
+        "thoughts_tokens": 0,
+        "total_tokens": 0,
+    }
+
     async def send_turn(text: str) -> str:
         message = types.Content(role="user", parts=[types.Part(text=text)])
         parts: list[str] = []
@@ -96,6 +108,17 @@ async def _run_once(
             session_id=session_id,
             new_message=message,
         ):
+            um = getattr(event, "usage_metadata", None)
+            if um is not None:
+                usage["prompt_tokens"] += int(getattr(um, "prompt_token_count", 0) or 0)
+                usage["candidates_tokens"] += int(
+                    getattr(um, "candidates_token_count", 0) or 0
+                )
+                usage["thoughts_tokens"] += int(
+                    getattr(um, "thoughts_token_count", 0) or 0
+                )
+                usage["total_tokens"] += int(getattr(um, "total_token_count", 0) or 0)
+
             if event.is_final_response() and event.content and event.content.parts:
                 for part in event.content.parts:
                     if part.text:
@@ -105,7 +128,7 @@ async def _run_once(
     raw_response = await send_turn(prompt_text)
     try:
         parsed = extract_json_object(raw_response)
-        return schema_cls.model_validate(parsed)
+        return schema_cls.model_validate(parsed), usage
     except (json.JSONDecodeError, ValueError, ValidationError) as err:
         repair_prompt = (
             "Your previous response was not valid JSON matching the required schema. "
@@ -114,7 +137,7 @@ async def _run_once(
         )
         repaired_response = await send_turn(repair_prompt)
         parsed = extract_json_object(repaired_response)
-        return schema_cls.model_validate(parsed)
+        return schema_cls.model_validate(parsed), usage
 
 
 async def invoke_specialist(
@@ -122,6 +145,10 @@ async def invoke_specialist(
     payload: dict[str, Any],
     schema_cls: type[TModel],
     preferred_model: str | None = None,
+    timeout_sec: int | None = None,
+    usage_tracker: UsageTracker | None = None,
+    scenario_id: str = "",
+    round_num: int = 1,
 ) -> tuple[TModel, str]:
     """Invoke a specialist ADK agent with automatic model fallback and Pydantic validation.
 
@@ -144,19 +171,34 @@ async def invoke_specialist(
         f"{json.dumps(prompt_payload, ensure_ascii=False, indent=2)}"
     )
 
+    attempt_timeout = timeout_sec or MODEL_ATTEMPT_TIMEOUT_SEC
     last_error: Exception | None = None
     for model_name in get_model_chain(preferred_model):
         agent = agent_factory(model_name)
+        started = time.perf_counter()
         try:
-            result = await asyncio.wait_for(
+            result, usage = await asyncio.wait_for(
                 _run_once(agent, prompt_text, schema_cls, initial_state=initial_state),
-                timeout=MODEL_ATTEMPT_TIMEOUT_SEC,
+                timeout=attempt_timeout,
             )
+            elapsed = time.perf_counter() - started
+            if usage_tracker is not None:
+                usage_tracker.record_call(
+                    scenario_id=scenario_id or str(payload.get("scenario_id", "")),
+                    round_num=round_num,
+                    agent_name=agent.name,
+                    model_name=model_name,
+                    prompt_tokens=usage["prompt_tokens"],
+                    candidates_tokens=usage["candidates_tokens"],
+                    thoughts_tokens=usage["thoughts_tokens"],
+                    total_tokens=usage["total_tokens"],
+                    latency_sec=elapsed,
+                )
             return result, model_name
         except (asyncio.TimeoutError, TimeoutError) as exc:
             print(
                 f"[fallback] Model '{model_name}' timed out after "
-                f"{MODEL_ATTEMPT_TIMEOUT_SEC}s for {agent.name}; trying next model...",
+                f"{attempt_timeout}s for {agent.name}; trying next model...",
                 flush=True,
             )
             last_error = exc
@@ -173,7 +215,8 @@ async def invoke_specialist(
             raise
 
     raise RuntimeError(
-        f"All models in fallback chain failed. Last error: {last_error}"
+        f"All models in fallback chain {get_model_chain(preferred_model)} failed. "
+        f"Last error: {last_error}"
     )
 
 

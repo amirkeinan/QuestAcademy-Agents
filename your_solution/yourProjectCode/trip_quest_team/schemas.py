@@ -1,10 +1,14 @@
-"""Pydantic v2 schemas for inter-agent contracts in The Trip Quest."""
+"""Pydantic v2 schemas for inter-agent contracts and Stage 4 final outputs."""
 
 from __future__ import annotations
 
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
+TraceAction = Literal["propose", "veto", "revise", "approve", "escalate"]
+RelaxKey = Literal["budget", "passport", "abroad_only", "everyone_travels"]
+DestinationCode = Literal["ETH", "ATH", "LON"]
 
 
 class TransportBooking(BaseModel):
@@ -67,7 +71,7 @@ class DraftPlan(BaseModel):
     """Structured output produced by itinerary_agent."""
 
     scenario_id: str
-    destination: Literal["ETH", "ATH", "LON"]
+    destination: DestinationCode
     traveler_ids: list[str]
     transport: list[TransportBooking]
     lodging: list[LodgingBooking]
@@ -79,7 +83,7 @@ class DraftPlan(BaseModel):
 class DestinationEligibility(BaseModel):
     """Eligibility verdict for a single destination during Stage 0 Pre-Check."""
 
-    destination: Literal["ETH", "ATH", "LON"]
+    destination: DestinationCode
     eligible: bool
     reasons_he: list[str] = Field(default_factory=list)
     required_documents: list[str] = Field(default_factory=list)
@@ -89,7 +93,7 @@ class EligibilityReport(BaseModel):
     """Pre-Check output produced by compliance_agent before Round 1."""
 
     scenario_id: str
-    eligible_destinations: list[Literal["ETH", "ATH", "LON"]]
+    eligible_destinations: list[DestinationCode]
     blocked_destinations: list[DestinationEligibility]
     details: list[DestinationEligibility]
 
@@ -128,3 +132,59 @@ class BudgetReview(BaseModel):
     by_category: dict[str, int]
     per_traveler_ils: dict[str, int]
     over_budget_details: list[OverBudgetDetail] = Field(default_factory=list)
+
+
+class FinalBudget(BaseModel):
+    """Final budget block serialized into trip_plan_<id>.json."""
+
+    total: int
+    by_category: dict[str, int]
+
+
+class TraceEvent(BaseModel):
+    """Single event entry in trace_<id>.json complying with validate.py."""
+
+    step: int = Field(ge=1)
+    agent: str
+    action: TraceAction
+    summary: str
+    round: int = Field(ge=1, le=3)
+
+
+class AlternativePlan(BaseModel):
+    """Complete verified alternative trip plan included when status='infeasible'."""
+
+    relaxes: list[RelaxKey]
+    destination: DestinationCode
+    traveler_ids: list[str]
+    transport: list[TransportBooking]
+    lodging: list[LodgingBooking]
+    days: list[DayPlan]
+    documents: list[DocumentEntry] = Field(default_factory=list)
+    budget: FinalBudget
+    tradeoffs: list[TradeoffEntry] = Field(default_factory=list)
+
+
+class EscalationSummary(BaseModel):
+    """Hebrew escalation summary produced for Noa when status='infeasible'."""
+
+    violated_constraints: list[str]
+    question_for_human: str
+
+
+class TripPlanOutput(BaseModel):
+    """Final trip_plan_<id>.json schema conforming to trip_plan.schema.json."""
+
+    scenario_id: str
+    status: Literal["feasible", "infeasible"]
+    destination: DestinationCode | None = None
+    traveler_ids: list[str] | None = None
+    transport: list[TransportBooking] | None = None
+    lodging: list[LodgingBooking] | None = None
+    days: list[DayPlan] | None = None
+    documents: list[DocumentEntry] | None = None
+    budget: FinalBudget | None = None
+    tradeoffs: list[TradeoffEntry] | None = None
+    violated_constraints: list[str] | None = None
+    question_for_human: str | None = None
+    alternatives: list[AlternativePlan] | None = None
