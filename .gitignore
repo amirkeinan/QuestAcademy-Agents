@@ -1,7 +1,11 @@
 .env
+**/.env
+**/.env.local
+!your_solution/yourProjectCode/.env.example
 node_modules/
 venv/
 .venv/
 __pycache__/
+.pytest_cache/
 .DS_Store
 local_tests/
